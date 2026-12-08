@@ -197,3 +197,7 @@ npm run spec:describe -- /ext/members/  # full descriptions for matching paths
 
 `src/generated/openapi.ts` comes from the spec, and its component schemas are exported as `OsmSchemas`.
 The spec has no `operationId`s and many operations share a path with different `action` values, so the client methods are written by hand. The response types in `src/types.ts` follow the spec's examples.
+
+## Licence
+
+[MIT](LICENSE) © City of Newcastle Scouts. Not affiliated with or endorsed by Online Scout Manager.

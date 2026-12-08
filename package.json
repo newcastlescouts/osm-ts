@@ -2,10 +2,15 @@
   "name": "@newcastlescouts/osm-ts",
   "version": "0.1.0",
   "description": "TypeScript client for the Online Scout Manager (OSM) API, built on the community OpenAPI spec",
+  "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/newcastlescouts/osm-ts.git"
+    "url": "git+https://github.com/newcastlescouts/osm-ts.git"
+  },
+  "homepage": "https://github.com/newcastlescouts/osm-ts#readme",
+  "bugs": {
+    "url": "https://github.com/newcastlescouts/osm-ts/issues"
   },
   "keywords": [
     "osm",
@@ -53,5 +58,8 @@
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",
     "yaml": "^2.9.1"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
