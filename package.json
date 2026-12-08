@@ -1,0 +1,57 @@
+{
+  "name": "@newcastlescouts/osm-ts",
+  "version": "0.1.0",
+  "description": "TypeScript client for the Online Scout Manager (OSM) API, built on the community OpenAPI spec",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/newcastlescouts/osm-ts.git"
+  },
+  "keywords": [
+    "osm",
+    "online-scout-manager",
+    "scouts",
+    "api-client"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "spec:fetch": "curl -sSfL https://opensource.newcastlescouts.org.uk/openapi.yaml -o spec/openapi.yaml",
+    "spec:types": "openapi-typescript spec/openapi.yaml -o src/generated/openapi.ts",
+    "spec:summary": "node scripts/summarise-spec.mjs spec/openapi.yaml",
+    "spec:describe": "node scripts/describe-spec.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "openapi-typescript": "^7.13.0",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}
